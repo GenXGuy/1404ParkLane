@@ -79,6 +79,13 @@
   .thumbs button { padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; cursor: pointer; background: none; }
   .thumbs button[aria-current="true"] { border-color: #1a5c2e; }
   .thumbs img { width: 100%; height: 56px; object-fit: cover; }
+  .viewer img { cursor: zoom-in; }
+  .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 100; overflow: auto; text-align: center; }
+  .lightbox.open { display: block; }
+  .lightbox img { max-width: none; width: auto; max-height: none; margin: 0 auto; cursor: zoom-out; }
+  .lightbox .lb-bar { position: sticky; top: 0; display: flex; gap: 10px; padding: 10px; background: rgba(0,0,0,0.85); }
+  .lightbox .lb-bar button { flex: 1; font-size: 1.05rem; padding: 12px; border-radius: 8px; border: 1px solid #fff; background: transparent; color: #fff; cursor: pointer; }
+  .lightbox .lb-cap { color: #fff; padding: 10px 16px 24px; font-size: 1rem; }
   .call { display: block; text-align: center; background: #1a5c2e; color: #fff; text-decoration: none; font-size: 1.1rem; padding: 14px; border-radius: 8px; margin: 20px 0; }
   .note { font-size: 0.9rem; color: #555; }
   .todo { background: #fff8e1; border: 1px solid #e6c87a; border-radius: 8px; padding: 12px; }
@@ -215,7 +222,6 @@ document.addEventListener("keydown", function(e) {
   if (e.key === "ArrowLeft") show(cur - 1);
   if (e.key === "ArrowRight") show(cur + 1);
 });
-img.addEventListener("click", function() { show(cur + 1); });
 </script>
 
   <h2>Recent updates</h2>
@@ -250,5 +256,46 @@ img.addEventListener("click", function() { show(cur + 1); });
   <p class="note">Yard sign idea: a QR code on the sign that lands buyers on this page.</p>
 
 </div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Full size photo">
+  <div class="lb-bar">
+    <button type="button" id="lb-prev">&larr; Previous</button>
+    <button type="button" id="lb-close">Close &times;</button>
+    <button type="button" id="lb-next">Next &rarr;</button>
+  </div>
+  <img id="lb-img" src="" alt="">
+  <p class="lb-cap"><span id="lb-cap"></span> <span id="lb-count"></span></p>
+</div>
+<script>
+(function() {
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lb-img");
+  var lbCap = document.getElementById("lb-cap");
+  var lbCount = document.getElementById("lb-count");
+  function openLb() {
+    lbImg.src = photos[cur].src;
+    lbImg.alt = photos[cur].cap;
+    lbCap.textContent = photos[cur].cap;
+    lbCount.textContent = (cur + 1) + " of " + photos.length;
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLb() {
+    lb.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  function lbShow(i) { show(i); openLb(); }
+  img.addEventListener("click", openLb);
+  lbImg.addEventListener("click", closeLb);
+  document.getElementById("lb-close").addEventListener("click", closeLb);
+  document.getElementById("lb-prev").addEventListener("click", function(e) { e.stopPropagation(); lbShow(cur - 1); });
+  document.getElementById("lb-next").addEventListener("click", function(e) { e.stopPropagation(); lbShow(cur + 1); });
+  document.addEventListener("keydown", function(e) {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLb();
+    if (e.key === "ArrowLeft") lbShow(cur - 1);
+    if (e.key === "ArrowRight") lbShow(cur + 1);
+  });
+})();
+</script>
 </body>
 </html>
