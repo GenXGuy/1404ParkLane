@@ -50,7 +50,7 @@
   .call { display: block; text-align: center; background: #1a5c2e; color: #fff; text-decoration: none; font-size: 1.1rem; padding: 14px; border-radius: 8px; margin: 20px 0; }
   .note { font-size: 0.9rem; color: #555; }
   .todo { background: #fff8e1; border: 1px solid #e6c87a; border-radius: 8px; padding: 12px; }
-  @media (min-width: 700px) { h1 { font-size: 2rem; } }
+  .floorplans{display:grid;grid-template-columns:1fr 1fr;gap:12px}.floorplans figure{margin:0;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#ffffff}.floorplans figcaption{padding:8px 10px;font-size:.9rem;color:#444}.draft-btn{display:inline-block;background:#fff8e1;color:#222;border:2px solid #b58900;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:8px;margin:8px 0}@media(max-width:560px){.floorplans{grid-template-columns:1fr}} @media (min-width: 700px) { h1 { font-size: 2rem; } }
 </style>
 </head>
 <body>
@@ -59,7 +59,7 @@
   <header>
     <p class="beta">Beta draft, Dec 10, 2026. For Chad and Carrie to review.</p>
     <h1>1404 Park Lane, Liberty, MO 64068</h1>
-    <p class="summary">3 bed, 2 bath, about 1,409 sq ft measured inside, split-level (bi-level) in Liberty, MO, with a finished basement, 2-car garage, about 0.26 acre lot, and no HOA.</p>
+    <p class="summary">3 bed, 2 bath, about 1,480 sq ft measured inside, split-level (bi-level) in Liberty, MO, with a finished basement, 2-car garage, about 0.26 acre lot, and no HOA.</p>
     <p class="sub">For Sale By Owner &middot; [Asking price: to be set]</p>
   </header>
 
@@ -71,7 +71,7 @@
   <ul class="facts">
     <li>3 bed</li>
     <li>2 bath</li>
-    <li>About 1,409 sq ft measured inside</li>
+    <li>About 1,480 sq ft measured inside</li>
     <li>Split-level</li>
     <li>About 0.26 acre lot</li>
     <li>2-car garage</li>
@@ -205,13 +205,22 @@ document.addEventListener("keydown", function(e) {
   <h2>Details</h2>
   <ul>
     <li>Year built: 1970 per the Clay County property card (checked 2026). Some sites list 1977; that is when the sellers&rsquo; parents purchased the house as second owners, not the build year.</li>
-    <li>Square footage: about 1,409 sq ft measured inside.</li>
+    <li>Square footage: about 1,480 sq ft measured inside.</li>
     <li>Lot: about 0.26 acre per the county GIS map calculation; Zillow says 0.27.</li>
     <li>Heat: natural gas forced air. Cooling: central air.</li>
     <li>Attic fan, and a ceiling fan in every bedroom.</li>
     <li>Parcel: 14608000905000 (county record; Prop ID 248532).</li>
     <li>Lead-paint disclosure packet available to buyers, as required for a pre-1978 home.</li>
   </ul>
+
+  <h2 id="floor-plan-disclosure">Floor plan and disclosure</h2>
+  <div class="floorplans">
+    <figure><a href="floor-plan-main.png" target="_blank" rel="noopener"><img src="floor-plan-main.png" alt="Main level floor plan showing living room, kitchen, three bedrooms and two bathrooms" loading="lazy"></a><figcaption>Main level, about 1,050 sq ft. Click to enlarge.</figcaption></figure>
+    <figure><a href="floor-plan-lower.png" target="_blank" rel="noopener"><img src="floor-plan-lower.png" alt="Lower level floor plan showing finished basement room, utility room, entry and stairs" loading="lazy"></a><figcaption>Lower level, about 430 sq ft. Click to enlarge.</figcaption></figure>
+  </div>
+  <p class="note">Combined about 1,480 sq ft measured inside, garage excluded. Measurements are approximate, inside wall to wall. Final MLS presentation pending agent review.</p>
+  <p><a class="draft-btn" href="sellers-disclosure-draft.pdf" target="_blank" rel="noopener">Seller's disclosure DRAFT, unsigned (PDF)</a></p>
+  <p class="note"><strong>DRAFT:</strong> unsigned and awaiting seller review. Not a final signed disclosure.</p>
 
   <h2 id="faq">Frequently Asked Questions</h2>
 
@@ -230,7 +239,7 @@ document.addEventListener("keydown", function(e) {
   <p>Please look carefully, and ask any questions before making an offer. We are happy to answer by email. Buyers are welcome to have the house inspected.</p>
 
   <h3 id="square-footage">How big is the house?</h3>
-  <p>Square footage sources differ. We measured about 1,409 sq ft inside: 978 sq ft upstairs and 431 sq ft in the basement. County records show 1,084 sq ft, and Zillow shows 1,552 sq ft. Please use the room sizes and your own inspection to judge the space.</p>
+  <p>Square footage sources differ. We measured about 1,480 sq ft inside: main level about 1,050 sq ft and lower level about 430 sq ft, garage excluded. Final MLS presentation is pending agent review. County records show 1,084 sq ft, and Zillow shows 1,552 sq ft. Please use the room sizes and your own inspection to judge the space.</p>
 
   <div class="todo">
     <strong>Still to do before this page goes live:</strong>
